@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask Student Application</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2ff;
+            margin: 0;
+            padding: 30px;
+        }
+
+        div {
+            width: 75%;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #334eac;
+        }
+
+        h2 {
+            color: #334eac;
+        }
+
+        form {
+            background: #f5f7ff;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        label {
+            display: inline-block;
+            width: 100px;
+        }
+
+        input {
+            padding: 9px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #4361ee;
+            color: white;
+            padding: 10px 22px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #3046b5;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: #4361ee;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f5f7ff;
+        }
+
+        a {
+            color: #e63946;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            div {
+                width: 95%;
+                padding: 15px;
+                box-sizing: border-box;
+            }
+
+            input {
+                max-width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <h1>Welcome to Student Management System</h1>
+        <h2>Add Student</h2>
+        <form action="addStudent" method="POST">
+            <label>Name</label>
+            <input type="text" name="name"><br><br>
+            <label>Regno</label>
+            <input type="text" name="regno"><br><br>
+            <label>CGPA</label>
+            <input type="text" name="cgpa"><br><br>
+            <button>Submit</button>
+        </form>
+        <hr>
+
+        <h2>Student Details</h2>
+        <table border="1">
+            <tr>
+                <th>Name</th><th>Regno</th><th>CGPA</th><th>Action</th>
+            </tr>
+
+            {% for student in students %}
+            <tr>
+                <td>{{student.name}}</td>
+                <td>{{student.regno}}</td>
+                <td>{{student.cgpa}}</td>
+                <td>
+                    <a href="delete/{{student.name}}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        <p>{{students}}</p>
+
+    </div>
+</body>
+</html>
